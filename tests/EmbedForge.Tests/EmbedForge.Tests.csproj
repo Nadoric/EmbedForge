@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 不依赖 WPF 与硬件的测试：校验算法、HEX、换算工具，以及用模拟单片机验证 STC / STM32 协议状态机 -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\EmbedForge.Core\EmbedForge.Core.csproj" />
+  </ItemGroup>
+</Project>

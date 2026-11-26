@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EmbedForge.Core/EmbedForge.Core.csproj" />
+    <Project Path="src/EmbedForge/EmbedForge.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EmbedForge.Tests/EmbedForge.Tests.csproj" />
+    <Project Path="tests/EmbedForge.UiSmoke/EmbedForge.UiSmoke.csproj" />
+  </Folder>
+</Solution>

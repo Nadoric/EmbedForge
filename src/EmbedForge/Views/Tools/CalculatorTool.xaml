@@ -1,0 +1,124 @@
+<UserControl x:Class="EmbedForge.Views.Tools.CalculatorTool"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel MaxWidth="620" HorizontalAlignment="Left">
+        <TextBlock Text="计算器" Style="{StaticResource PageTitle}"/>
+        <TextBlock Text="科学函数、表达式与程序员进制/位运算" Style="{StaticResource PageSubtitle}"/>
+
+        <ComboBox x:Name="ModeBox" Width="180" HorizontalAlignment="Left" Margin="0,0,0,12"
+                  SelectedIndex="0" SelectionChanged="Mode_Changed">
+            <ComboBoxItem Content="科学计算"/>
+            <ComboBoxItem Content="程序员计算"/>
+        </ComboBox>
+
+        <StackPanel x:Name="ScientificPanel">
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBox x:Name="ExpressionBox" Height="52" FontSize="22" FontFamily="{StaticResource MonoFont}"
+                         HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Padding="10,4"
+                         TextChanged="Expression_Changed" KeyDown="Expression_KeyDown"
+                         ToolTip="支持 + - * / ^ 和括号，例如 sin(30) + sqrt(9)"/>
+                <TextBlock x:Name="ResultText" Style="{StaticResource Hint}" HorizontalAlignment="Right" Margin="0,8,2,12"
+                           Text="输入表达式后按 Enter 或点击 ="/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <CheckBox x:Name="DegreesCheck" Content="角度制（未选为弧度制）" IsChecked="True" VerticalAlignment="Center"/>
+                    <TextBlock Text="支持 sin cos tan、sqrt、ln、log、abs、exp、pi、e" Style="{StaticResource Hint}" Margin="14,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+                <UniformGrid Columns="4">
+                    <Button Content="sin" Tag="sin(" Height="38" Margin="3" Click="Key_Click"/>
+                    <Button Content="cos" Tag="cos(" Height="38" Margin="3" Click="Key_Click"/>
+                    <Button Content="tan" Tag="tan(" Height="38" Margin="3" Click="Key_Click"/>
+                    <Button Content="sqrt" Tag="sqrt(" Height="38" Margin="3" Click="Key_Click"/>
+                    <Button Content="ln" Tag="ln(" Height="38" Margin="3" Click="Key_Click"/>
+                    <Button Content="log" Tag="log(" Height="38" Margin="3" Click="Key_Click"/>
+                    <Button Content="abs" Tag="abs(" Height="38" Margin="3" Click="Key_Click"/>
+                    <Button Content="exp" Tag="exp(" Height="38" Margin="3" Click="Key_Click"/>
+                    <Button Content="pi" Tag="pi" Height="38" Margin="3" Click="Key_Click"/>
+                    <Button Content="e" Tag="e" Height="38" Margin="3" Click="Key_Click"/>
+                    <Button Content="x²" Tag="^2" Height="38" Margin="3" Click="Key_Click"/>
+                    <Button Content="^" Tag="^" Height="38" Margin="3" Click="Key_Click"/>
+                </UniformGrid>
+                <Border Height="1" Background="{DynamicResource Border.Main}" Margin="0,10"/>
+                <UniformGrid Columns="4">
+                    <Button Content="C" Tag="C" Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content="⌫" Tag="Back" Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content="(" Tag="(" Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content=")" Tag=")" Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content="7" Tag="7" Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content="8" Tag="8" Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content="9" Tag="9" Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content="÷" Tag="/" Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content="4" Tag="4" Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content="5" Tag="5" Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content="6" Tag="6" Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content="×" Tag="*" Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content="1" Tag="1" Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content="2" Tag="2" Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content="3" Tag="3" Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content="−" Tag="-" Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content="0" Tag="0" Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content="." Tag="." Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content="+" Tag="+" Height="44" Margin="3" Click="Key_Click"/>
+                    <Button Content="=" Tag="=" Height="44" Margin="3" Click="Key_Click" FontWeight="SemiBold"/>
+                </UniformGrid>
+            </StackPanel>
+        </Border>
+        </StackPanel>
+
+        <StackPanel x:Name="ProgrammerPanel" Visibility="Collapsed">
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="整数进制转换与位运算（64 位无符号）" Style="{StaticResource CardTitle}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBlock Text="输入进制" Style="{StaticResource FieldLabel}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <ComboBox x:Name="ProgrammerBaseBox" Width="140" SelectedIndex="0">
+                            <ComboBoxItem Content="十进制"/>
+                            <ComboBoxItem Content="十六进制"/>
+                            <ComboBoxItem Content="八进制"/>
+                            <ComboBoxItem Content="二进制"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="70"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <TextBlock Text="操作数 A" Style="{StaticResource FieldLabel}" VerticalAlignment="Center"/>
+                        <TextBox x:Name="OperandABox" Grid.Column="1" FontFamily="{StaticResource MonoFont}" ToolTip="支持 0x、0b、0o 前缀"/>
+                    </Grid>
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="70"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <TextBlock Text="操作数 B" Style="{StaticResource FieldLabel}" VerticalAlignment="Center"/>
+                        <TextBox x:Name="OperandBBox" Grid.Column="1" FontFamily="{StaticResource MonoFont}" ToolTip="移位运算时 B 必须在 0 到 63 之间"/>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBlock Text="运算" Style="{StaticResource FieldLabel}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <ComboBox x:Name="BitOperationBox" Width="180" SelectedIndex="0">
+                            <ComboBoxItem Content="AND（与）"/>
+                            <ComboBoxItem Content="OR（或）"/>
+                            <ComboBoxItem Content="XOR（异或）"/>
+                            <ComboBoxItem Content="NOT（取反 A）"/>
+                            <ComboBoxItem Content="左移 A &lt;&lt; B"/>
+                            <ComboBoxItem Content="右移 A &gt;&gt; B"/>
+                        </ComboBox>
+                        <Button Content="计算" Margin="12,0,0,0" Padding="18,5" Click="ProgrammerCalculate_Click"/>
+                    </StackPanel>
+                    <TextBlock x:Name="ProgrammerStatus" Style="{StaticResource Hint}" Margin="0,0,0,6"/>
+                    <TextBlock Text="结果" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="ProgrammerResult" IsReadOnly="True" FontFamily="{StaticResource MonoFont}" FontSize="16" Margin="0,4,0,8"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="90"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="十进制" Style="{StaticResource Hint}"/>
+                        <TextBlock x:Name="DecimalResult" Grid.Column="1" FontFamily="{StaticResource MonoFont}"/>
+                        <TextBlock Grid.Row="1" Text="十六进制" Style="{StaticResource Hint}"/>
+                        <TextBlock x:Name="HexResult" Grid.Row="1" Grid.Column="1" FontFamily="{StaticResource MonoFont}"/>
+                        <TextBlock Grid.Row="2" Text="八进制" Style="{StaticResource Hint}"/>
+                        <TextBlock x:Name="OctalResult" Grid.Row="2" Grid.Column="1" FontFamily="{StaticResource MonoFont}"/>
+                        <TextBlock Grid.Row="3" Text="二进制" Style="{StaticResource Hint}"/>
+                        <TextBlock x:Name="BinaryResult" Grid.Row="3" Grid.Column="1" FontFamily="{StaticResource MonoFont}" TextWrapping="Wrap"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

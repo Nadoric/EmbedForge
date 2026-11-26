@@ -1,0 +1,47 @@
+<UserControl x:Class="EmbedForge.Views.Tools.AsciiTool"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel MaxWidth="980" HorizontalAlignment="Left">
+        <TextBlock Text="ASCII 码表" Style="{StaticResource PageTitle}"/>
+        <TextBlock Text="标准 ASCII 0~127，含控制字符说明与 C 转义写法" Style="{StaticResource PageSubtitle}"/>
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="查找" Style="{StaticResource FieldLabel}" Margin="0,0,8,0"/>
+                    <TextBox x:Name="SearchBox" Width="220" Height="28" VerticalContentAlignment="Center" TextChanged="Search_Changed" ToolTip="输入字符、十进制、0x十六进制或说明文字"/>
+                    <CheckBox x:Name="CtrlBox" Content="只看控制字符" Margin="16,0,0,0" VerticalAlignment="Center" Click="Search_Changed"/>
+                </StackPanel>
+                <Grid Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="60"/><ColumnDefinition Width="60"/><ColumnDefinition Width="60"/><ColumnDefinition Width="110"/><ColumnDefinition Width="70"/><ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="十进制" Foreground="{DynamicResource Fg.Dim}"/>
+                    <TextBlock Grid.Column="1" Text="十六进制" Foreground="{DynamicResource Fg.Dim}"/>
+                    <TextBlock Grid.Column="2" Text="八进制" Foreground="{DynamicResource Fg.Dim}"/>
+                    <TextBlock Grid.Column="3" Text="二进制" Foreground="{DynamicResource Fg.Dim}"/>
+                    <TextBlock Grid.Column="4" Text="字符" Foreground="{DynamicResource Fg.Dim}"/>
+                    <TextBlock Grid.Column="5" Text="说明" Foreground="{DynamicResource Fg.Dim}"/>
+                </Grid>
+                <ItemsControl x:Name="Table">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="{DynamicResource Border.Main}" BorderThickness="0,1,0,0" Padding="0,3">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="60"/><ColumnDefinition Width="60"/><ColumnDefinition Width="60"/><ColumnDefinition Width="110"/><ColumnDefinition Width="70"/><ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Dec}" FontFamily="{StaticResource MonoFont}"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Hex}" FontFamily="{StaticResource MonoFont}" Foreground="{DynamicResource Accent}"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding Oct}" FontFamily="{StaticResource MonoFont}"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding Bin}" FontFamily="{StaticResource MonoFont}"/>
+                                    <TextBlock Grid.Column="4" Text="{Binding Char}" FontFamily="{StaticResource MonoFont}" FontWeight="SemiBold"/>
+                                    <TextBlock Grid.Column="5" Text="{Binding Note}" Foreground="{DynamicResource Fg.Dim}"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,78 @@
+<UserControl x:Class="EmbedForge.Views.Tools.CrcTool"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel MaxWidth="980" HorizontalAlignment="Left">
+        <TextBlock Text="CRC / 校验计算" Style="{StaticResource PageTitle}"/>
+        <TextBlock Text="一次性计算常用 CRC 与校验和；也可自定义多项式参数（Rocksoft 模型）" Style="{StaticResource PageSubtitle}"/>
+
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <RadioButton x:Name="HexMode" Content="HEX" IsChecked="True" Margin="0,0,14,0" Checked="Input_Changed"/>
+                        <RadioButton x:Name="TextMode" Content="文本 (UTF-8)" Checked="Input_Changed"/>
+                    </StackPanel>
+                    <TextBlock Text="输入数据" Style="{StaticResource CardTitle}" Margin="0"/>
+                </DockPanel>
+                <TextBox x:Name="InputBox" Style="{StaticResource MonoBox}" Height="90" TextChanged="Input_Changed"/>
+                <TextBlock x:Name="InputStatus" Style="{StaticResource Hint}" Margin="0,6,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="计算结果" Style="{StaticResource CardTitle}"/>
+                <Grid Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="220"/><ColumnDefinition Width="130"/><ColumnDefinition Width="160"/><ColumnDefinition Width="160"/><ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="算法" Foreground="{DynamicResource Fg.Dim}"/>
+                    <TextBlock Grid.Column="1" Text="结果" Foreground="{DynamicResource Fg.Dim}"/>
+                    <TextBlock Grid.Column="2" Text="追加字节（高在前）" Foreground="{DynamicResource Fg.Dim}"/>
+                    <TextBlock Grid.Column="3" Text="追加字节（低在前）" Foreground="{DynamicResource Fg.Dim}"/>
+                </Grid>
+                <ItemsControl x:Name="ResultList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="{DynamicResource Border.Main}" BorderThickness="0,1,0,0" Padding="0,5">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="220"/><ColumnDefinition Width="130"/><ColumnDefinition Width="160"/><ColumnDefinition Width="160"/><ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Name}" ToolTip="{Binding Params}"/>
+                                    <TextBox Grid.Column="1" Text="{Binding Value, Mode=OneWay}" Style="{StaticResource ReadOnlyMono}" Foreground="{DynamicResource Accent}" FontWeight="SemiBold"/>
+                                    <TextBox Grid.Column="2" Text="{Binding Be, Mode=OneWay}" Style="{StaticResource ReadOnlyMono}"/>
+                                    <TextBox Grid.Column="3" Text="{Binding Le, Mode=OneWay}" Style="{StaticResource ReadOnlyMono}"/>
+                                    <TextBlock Grid.Column="4" Text="{Binding Params}" Style="{StaticResource Hint}" TextTrimming="CharacterEllipsis"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="自定义 CRC" Style="{StaticResource CardTitle}"/>
+                <WrapPanel>
+                    <TextBlock Text="宽度" Style="{StaticResource FieldLabel}" Margin="0,0,6,8"/>
+                    <ComboBox x:Name="WidthBox" Width="70" Margin="0,0,16,8" SelectionChanged="Custom_Changed"/>
+                    <TextBlock Text="多项式" Style="{StaticResource FieldLabel}" Margin="0,0,6,8"/>
+                    <TextBox x:Name="PolyBox" Width="110" Height="28" Margin="0,0,16,8" FontFamily="{StaticResource MonoFont}" VerticalContentAlignment="Center" Text="0x8005" TextChanged="Custom_Changed"/>
+                    <TextBlock Text="初始值" Style="{StaticResource FieldLabel}" Margin="0,0,6,8"/>
+                    <TextBox x:Name="InitBox" Width="110" Height="28" Margin="0,0,16,8" FontFamily="{StaticResource MonoFont}" VerticalContentAlignment="Center" Text="0xFFFF" TextChanged="Custom_Changed"/>
+                    <TextBlock Text="结果异或" Style="{StaticResource FieldLabel}" Margin="0,0,6,8"/>
+                    <TextBox x:Name="XorBox" Width="110" Height="28" Margin="0,0,16,8" FontFamily="{StaticResource MonoFont}" VerticalContentAlignment="Center" Text="0x0000" TextChanged="Custom_Changed"/>
+                    <CheckBox x:Name="RefInBox" Content="输入反转" IsChecked="True" Margin="0,0,16,8" VerticalAlignment="Center" Click="Custom_Changed"/>
+                    <CheckBox x:Name="RefOutBox" Content="输出反转" IsChecked="True" Margin="0,0,16,8" VerticalAlignment="Center" Click="Custom_Changed"/>
+                </WrapPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <TextBlock Text="结果" Style="{StaticResource FieldLabel}" Margin="0,0,10,0"/>
+                    <TextBox x:Name="CustomOut" Width="200" Style="{StaticResource ReadOnlyMono}" Foreground="{DynamicResource Accent}" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="CustomCheck" Style="{StaticResource Hint}" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,72 @@
+<UserControl x:Class="EmbedForge.Views.AboutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28,22" MaxWidth="860" HorizontalAlignment="Left">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                <Image Source="/Assets/app.png" Width="64" Height="64" RenderOptions.BitmapScalingMode="HighQuality"/>
+                <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="芯铸 嵌入式工具箱" FontSize="24" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="VersionText" Foreground="{DynamicResource Fg.Dim}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="外观" Style="{StaticResource CardTitle}"/>
+                    <Border Background="{DynamicResource Bg.Input}" CornerRadius="8" Padding="3" HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="DarkTheme" Style="{StaticResource Segment}" GroupName="Theme" Checked="Theme_Checked">
+                                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource BtnIcon}" Text="&#xE708;"/><TextBlock Text="深色"/></StackPanel>
+                            </RadioButton>
+                            <RadioButton x:Name="LightTheme" Style="{StaticResource Segment}" GroupName="Theme" Checked="Theme_Checked">
+                                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource BtnIcon}" Text="&#xE706;"/><TextBlock Text="浅色"/></StackPanel>
+                            </RadioButton>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="功能" Style="{StaticResource CardTitle}"/>
+                    <TextBlock TextWrapping="Wrap" LineHeight="22">
+                        · 串口调试：文本/HEX 收发、时间戳、GBK/UTF-8、定时与循环发送、自动追加 CRC/校验和、快捷命令、日志保存<LineBreak/>
+                        · STC 烧录：STC89/90、STC10/11/12、STC15、STC8A/8F/8G/8H 系列串口 ISP，支持 IRC 频率校准<LineBreak/>
+                        · STM32 烧录：内置串口自举程序（AN3155），按页/全片擦除、写入、校验、读出、运行、解除读写保护；可选调用 ST-Link 工具<LineBreak/>
+                        · 工具箱：进制/文本转换、CRC 计算、HEX 文件工具、IEEE754 浮点、51 波特率/定时器、色环与 LED 电阻、ASCII 码表、Modbus RTU
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="数据与配置" Style="{StaticResource CardTitle}"/>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource SmallButton}" Content="打开文件夹" Click="OpenSettings_Click" Margin="8,0,0,0"/>
+                        <TextBox x:Name="SettingsPath" Style="{StaticResource ReadOnlyMono}"/>
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,0" Text="窗口大小、串口参数、快捷命令、最近使用的固件路径等会自动保存到该文件。"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="开源致谢" Style="{StaticResource CardTitle}"/>
+                    <TextBlock TextWrapping="Wrap" LineHeight="22">
+                        本软件的烧录协议为 C# 重新实现，参考了以下开源项目：<LineBreak/>
+                        · <Hyperlink NavigateUri="https://github.com/grigorig/stcgal" RequestNavigate="Link_RequestNavigate">stcgal</Hyperlink>（MIT 许可，© Grigori Goronzy 等）—— STC ISP 协议、型号数据库<LineBreak/>
+                        · <Hyperlink NavigateUri="https://sourceforge.net/projects/stm32flash/" RequestNavigate="Link_RequestNavigate">stm32flash</Hyperlink>（GPL-2.0）—— 仅参考其公开的协议流程与芯片参数表，未复制代码<LineBreak/>
+                        · ST 官方文档 AN3155《USART protocol used in the STM32 bootloader》、AN2606<LineBreak/>
+                        ST-Link 模式会调用你自行安装的 STM32CubeProgrammer / OpenOCD / stlink-tools。
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Background="{DynamicResource Accent.Soft}" BorderThickness="0">
+                <TextBlock TextWrapping="Wrap" Style="{StaticResource Hint}" Foreground="{DynamicResource Fg.Main}"
+                           Text="提示：烧录协议已通过模拟器单元测试，但不同批次芯片与 USB 转串口模块存在差异。若烧录失败，请尝试降低波特率，并在日志中开启数据包显示后反馈。"/>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

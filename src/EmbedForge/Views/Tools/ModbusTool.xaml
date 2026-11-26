@@ -1,0 +1,51 @@
+<UserControl x:Class="EmbedForge.Views.Tools.ModbusTool"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel MaxWidth="980" HorizontalAlignment="Left">
+        <TextBlock Text="Modbus RTU" Style="{StaticResource PageTitle}"/>
+        <TextBlock Text="生成请求帧（自动计算 CRC16），解析请求/响应帧；可粘贴到串口调试页以 HEX 发送" Style="{StaticResource PageSubtitle}"/>
+
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="生成帧" Style="{StaticResource CardTitle}"/>
+                <WrapPanel>
+                    <TextBlock Text="从站地址" Style="{StaticResource FieldLabel}" Margin="0,0,6,8"/>
+                    <TextBox x:Name="SlaveBox" Width="60" Height="28" Text="1" VerticalContentAlignment="Center" Margin="0,0,16,8" TextChanged="Build"/>
+                    <TextBlock Text="功能码" Style="{StaticResource FieldLabel}" Margin="0,0,6,8"/>
+                    <ComboBox x:Name="FcBox" Width="170" Margin="0,0,16,8" SelectionChanged="Build"/>
+                    <TextBlock Text="起始地址" Style="{StaticResource FieldLabel}" Margin="0,0,6,8"/>
+                    <TextBox x:Name="AddrBox" Width="80" Height="28" Text="0" VerticalContentAlignment="Center" Margin="0,0,16,8" TextChanged="Build" ToolTip="十进制或 0x 十六进制"/>
+                    <TextBlock x:Name="CountLabel" Text="数量" Style="{StaticResource FieldLabel}" Margin="0,0,6,8"/>
+                    <TextBox x:Name="CountBox" Width="70" Height="28" Text="10" VerticalContentAlignment="Center" Margin="0,0,16,8" TextChanged="Build"/>
+                </WrapPanel>
+                <StackPanel x:Name="ValuesPanel" Margin="0,0,0,8">
+                    <TextBlock x:Name="ValuesLabel" Style="{StaticResource Hint}" Margin="0,0,0,4"/>
+                    <TextBox x:Name="ValuesBox" Height="28" FontFamily="{StaticResource MonoFont}" VerticalContentAlignment="Center" TextChanged="Build"/>
+                </StackPanel>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Margin="8,0,0,0" Click="CopyFrame_Click">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource BtnIcon}" Text="&#xE8C8;"/><TextBlock Text="复制"/></StackPanel>
+                    </Button>
+                    <Button DockPanel.Dock="Right" Margin="8,0,0,0" Click="ToParse_Click" Content="解析此帧"/>
+                    <TextBox x:Name="FrameBox" Style="{StaticResource ReadOnlyMono}" FontSize="15" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </DockPanel>
+                <TextBlock x:Name="BuildStatus" Style="{StaticResource Hint}" Margin="0,6,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,8">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <RadioButton x:Name="AutoKind" Content="自动判断" IsChecked="True" Margin="0,0,12,0" Checked="Parse"/>
+                        <RadioButton x:Name="ReqKind" Content="按请求" Margin="0,0,12,0" Checked="Parse"/>
+                        <RadioButton x:Name="RespKind" Content="按响应" Checked="Parse"/>
+                    </StackPanel>
+                    <TextBlock Text="解析帧" Style="{StaticResource CardTitle}" Margin="0"/>
+                </DockPanel>
+                <TextBox x:Name="ParseIn" Style="{StaticResource MonoBox}" Height="60" TextChanged="Parse" ToolTip="粘贴一帧完整的 RTU 数据（含 CRC）"/>
+                <TextBox x:Name="ParseOut" Style="{StaticResource MonoBox}" IsReadOnly="True" Height="220" Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>
