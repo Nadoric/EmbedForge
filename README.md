@@ -105,3 +105,9 @@ tools/
 - [stcgal](https://github.com/grigorig/stcgal)（MIT）：STC 协议与型号数据库。本项目的 STC 协议为参照 stcgal 的 C# 重写，型号数据由脚本从 stcgal 生成。
 - [stm32flash](https://sourceforge.net/projects/stm32flash/)（GPL-2.0）：参考其公开的协议流程与芯片参数，未复制源代码。
 - ST 应用笔记 AN3155、AN2606。
+
+## 开源许可证
+
+本项目的原创程序代码采用 [GNU 通用公共许可证第 3 版](LICENSE)，仅适用第 3 版，SPDX 标识为 `GPL-3.0-only`。
+
+第三方代码、数据和文档继续适用各自的条款。STC 型号数据来源见上文「致谢与许可」。
